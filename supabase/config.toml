@@ -1,0 +1,4 @@
+project_id = "arsh-by-bushraa-sharif"
+
+[functions.admin-orders]
+verify_jwt = false
