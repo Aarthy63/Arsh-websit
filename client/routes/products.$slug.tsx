@@ -104,10 +104,29 @@ function ProductPage() {
               />
             </div>
             {galleryPhotos.length > 1 ? (
-              <div className="absolute inset-x-3 bottom-3 flex justify-between">
-                <Button type="button" onClick={() => movePhoto(-1)} aria-label="Previous product photo" className="grid size-11 place-items-center rounded-full bg-primary/85 text-primary-foreground backdrop-blur-sm"><ChevronLeft className="size-5" /></Button>
-                <span className="self-center bg-primary/85 px-3 py-2 text-[0.65rem] text-primary-foreground backdrop-blur-sm">{selectedPhoto + 1} / {galleryPhotos.length}</span>
-                <Button type="button" onClick={() => movePhoto(1)} aria-label="Next product photo" className="grid size-11 place-items-center rounded-full bg-primary/85 text-primary-foreground backdrop-blur-sm"><ChevronRight className="size-5" /></Button>
+              <div
+                className="flex items-center justify-between border-b border-border bg-background py-3"
+                aria-live="polite"
+              >
+                <Button
+                  type="button"
+                  onClick={() => movePhoto(-1)}
+                  aria-label="Previous product photo"
+                  className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"
+                >
+                  <ChevronLeft className="size-5" />
+                </Button>
+                <span className="bg-primary px-3 py-2 text-[0.65rem] text-primary-foreground">
+                  {selectedPhoto + 1} / {galleryPhotos.length}
+                </span>
+                <Button
+                  type="button"
+                  onClick={() => movePhoto(1)}
+                  aria-label="Next product photo"
+                  className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"
+                >
+                  <ChevronRight className="size-5" />
+                </Button>
               </div>
             ) : null}
           </div>

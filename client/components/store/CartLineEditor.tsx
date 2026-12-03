@@ -1,6 +1,6 @@
 import { Minus, Plus } from "lucide-react";
 
-import type { Product } from "@/data/products";
+import { formatProductPrice, type Product } from "@/data/products";
 import type { CartLineDetails } from "@/lib/shopping-storage";
 import { Button } from "@/components/ui/button";
 
@@ -63,6 +63,13 @@ export function CartLineEditor({ product, details, onChange, compact = false }: 
             <Plus />
           </Button>
         </div>
+        <p className="mt-2 text-xs leading-5 text-muted-foreground" aria-live="polite">
+          Amount:{" "}
+          <span className="font-serif text-base text-foreground">
+            {formatProductPrice(product.price * details.quantity)}
+          </span>
+          <span className="text-muted-foreground"> · {formatProductPrice(product.price)} each</span>
+        </p>
       </div>
       <label className={`text-xs ${compact ? "sm:col-span-2" : ""}`}>
         Delivery postcode (optional)

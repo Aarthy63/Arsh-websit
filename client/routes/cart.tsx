@@ -115,6 +115,8 @@ function CartPage() {
                     <p className="mt-2 text-sm">
                       {formatProductPrice(product.price)}{" "}
                       <span className="text-muted-foreground">× {details.quantity}</span>
+                      <span className="text-muted-foreground"> = </span>
+                      <span className="font-medium">{formatProductPrice(product.price * details.quantity)}</span>
                     </p>
                     <button
                       type="button"
