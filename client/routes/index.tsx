@@ -62,11 +62,13 @@ function HomePage() {
         tiles={modelCategories.map((tile) => ({
           key: tile.id,
           photo: tile.photo,
+          imageSrc: tile.imageSrc,
           tagline: tile.tagline,
           name: tile.name,
-          to: "/catalogue",
-          hash: tile.id,
+          to: tile.to,
+          hash: tile.hash,
         }))}
+        tileStyle="model"
         footerLink={{ label: "View full lookbook", to: "/lookbook" }}
       />
 
@@ -220,7 +222,8 @@ function NewsletterSection() {
 
 type CategoryTile = {
   key: string;
-  photo: number;
+  photo?: number;
+  imageSrc?: string;
   tagline: string;
   name: string;
   to: "/shop" | "/catalogue" | "/lookbook";
@@ -234,6 +237,7 @@ function CategoryShowcase({
   description,
   variant,
   tiles,
+  tileStyle = "shop",
   footerLink,
 }: {
   eyebrow: string;
@@ -241,6 +245,7 @@ function CategoryShowcase({
   description: string;
   variant: "primary" | "light";
   tiles: CategoryTile[];
+  tileStyle?: "shop" | "model";
   footerLink?: { label: string; to: "/lookbook" };
 }) {
   const primary = variant === "primary";
@@ -253,25 +258,47 @@ function CategoryShowcase({
           <p className={`mt-4 text-sm leading-7 ${primary ? "text-primary-foreground/65" : "text-muted-foreground"}`}>{description}</p>
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {tiles.map((tile) => (
-            <Link
-              key={tile.key}
-              to={tile.to}
-              {...(tile.search ? { search: tile.search } : {})}
-              {...(tile.hash ? { hash: tile.hash } : {})}
-              className="group relative min-h-[20rem] overflow-hidden"
-            >
-              <img src={productPhoto(tile.photo)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-105" />
-              <div className={`absolute inset-0 bg-gradient-to-t ${primary ? "from-primary via-primary/15" : "from-primary/90 via-primary/20"} to-transparent`} />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-primary-foreground">
-                <p className="text-xs text-primary-foreground/65">{tile.tagline}</p>
-                <h3 className="mt-2 font-serif text-2xl uppercase tracking-wide">{tile.name}</h3>
-                <span className="mt-4 inline-flex items-center gap-2 border-b border-gold pb-1 text-[0.65rem] uppercase tracking-widest text-gold">
-                  {tile.to === "/shop" ? "Shop now" : "View models"} <ArrowRight className="size-3.5" />
-                </span>
-              </div>
-            </Link>
-          ))}
+          {tiles.map((tile) => {
+            const src = tile.imageSrc ?? productPhoto(tile.photo ?? 1);
+            const isUploadedModel = Boolean(tile.imageSrc);
+            const cta =
+              tile.to === "/shop" ? "Shop now" : tile.to === "/lookbook" ? (isUploadedModel ? "Open lookbook" : "View models") : "View models";
+            return (
+              <Link
+                key={tile.key}
+                to={tile.to}
+                {...(tile.search ? { search: tile.search } : {})}
+                {...(tile.hash ? { hash: tile.hash } : {})}
+                className={`group relative min-h-[20rem] overflow-hidden ${tileStyle === "model" ? "bg-primary" : ""}`}
+                aria-label={`${tile.name} — ${tile.tagline}`}
+              >
+                <img
+                  src={src}
+                  alt={tile.name}
+                  loading="lazy"
+                  className={`absolute inset-0 size-full transition duration-700 group-hover:scale-[1.03] ${
+                    isUploadedModel ? "object-cover object-center" : "object-cover object-top"
+                  }`}
+                />
+                <div
+                  className={`absolute inset-0 bg-gradient-to-t ${
+                    isUploadedModel
+                      ? "from-primary via-primary/25 to-transparent"
+                      : primary
+                        ? "from-primary via-primary/15"
+                        : "from-primary/90 via-primary/20"
+                  } to-transparent`}
+                />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-primary-foreground">
+                  <p className={`text-xs ${isUploadedModel ? "text-primary-foreground/80" : "text-primary-foreground/65"}`}>{tile.tagline}</p>
+                  <h3 className="mt-2 font-serif text-2xl uppercase tracking-wide">{tile.name}</h3>
+                  <span className="mt-4 inline-flex items-center gap-2 border-b border-gold pb-1 text-[0.65rem] uppercase tracking-widest text-gold">
+                    {cta} <ArrowRight className="size-3.5" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
         {footerLink ? (
           <div className="mt-10 text-center">

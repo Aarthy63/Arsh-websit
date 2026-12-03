@@ -215,13 +215,37 @@ export const shopCategories: {
   { id: "under-3000", name: "Under ₹3,000", tagline: "Everyday pricing", photo: 18, search: { priceMax: 3000 } },
 ];
 
-/** Homepage model lookbook tiles — one per storefront collection, grouped photographs. */
-export const modelCategories = collections.map((collection) => ({
-  id: collection.id,
-  name: collection.name,
-  tagline: collection.subtitle,
-  photo: collection.photo,
-}));
+/** Hero tile for the model catalogue — every colour on the model rail. */
+export const MODEL_ALL_COLOURS_IMAGE = "/images/models/model-all-colours.png";
+
+export type ModelCategoryTile = {
+  id: string;
+  name: string;
+  tagline: string;
+  photo?: number;
+  imageSrc?: string;
+  to: "/catalogue" | "/lookbook";
+  hash?: string;
+};
+
+/** Homepage model tiles: all colours first, then each collection’s model looks. */
+export const modelCategories: ModelCategoryTile[] = [
+  {
+    id: "all-colours",
+    name: "All colours",
+    tagline: "Every shade · stitched & unstitched on model",
+    imageSrc: MODEL_ALL_COLOURS_IMAGE,
+    to: "/lookbook",
+  },
+  ...collections.map((collection) => ({
+    id: collection.id,
+    name: collection.name,
+    tagline: collection.subtitle,
+    photo: collection.photo,
+    to: "/catalogue" as const,
+    hash: collection.id,
+  })),
+];
 
 export function getCollectionId(product: Product): CollectionId {
   if (product.category === "unstitched") return "unstitched-lawn";
