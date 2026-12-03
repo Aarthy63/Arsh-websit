@@ -1,5 +1,5 @@
 /**
- * ARSH admin module — product catalogue management (separate from customer `src/routes`).
+ * ARSH admin module — product catalogue management (separate from customer `client/routes`).
  * Storefront reads merged catalogue via `useCatalogue()` / exports from this barrel.
  */
 export * from "./lib/catalogue";

@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Mail, MessageCircle, PackageSearch, Phone, Ruler, Shirt } from "lucide-react";
+import { ArrowUpRight, Instagram, Mail, MessageCircle, PackageSearch, Phone, Ruler, Shirt } from "lucide-react";
 
-import { buildWhatsAppUrl, CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_NUMBER } from "@/lib/enquiry";
+import { buildWhatsAppUrl, CONTACT_EMAIL, CONTACT_PHONE, INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/lib/enquiry";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -47,6 +47,9 @@ function ContactPage() {
             </a>
             <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex max-w-full items-center gap-3 text-foreground hover:text-accent">
               <Mail className="size-4 shrink-0" /> <span className="break-all">{CONTACT_EMAIL}</span>
+            </a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 text-foreground hover:text-accent">
+              <Instagram className="size-4 shrink-0" /> {INSTAGRAM_HANDLE}
             </a>
           </div>
           <div className="mt-8 space-y-6">

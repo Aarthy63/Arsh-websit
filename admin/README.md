@@ -1,13 +1,13 @@
 # ARSH admin folder
 
-This folder is your **admin panel app** inside the repo (like a separate project area). The customer site lives in `src/routes`, `src/components/store`, etc.
+Product catalogue management — separate from the customer app in `client/`.
 
 ## Layout
 
 ```
-src/admin/
+admin/
   README.md           ← you are here
-  index.ts            ← import `@/admin` from storefront hooks
+  index.ts            ← import `@/admin` from client hooks/routes
   lib/
     catalogue.ts      ← save/load products, session, storefront merge
     folders.ts        ← stitched / unstitched folder groups
@@ -15,6 +15,7 @@ src/admin/
     AdminShell.tsx    ← layout + sidebar + folder nav
     AdminProductForm.tsx
     AdminProductRow.tsx
+    ProductImageUpload.tsx
   pages/
     DashboardPage.tsx
     LoginPage.tsx
@@ -23,7 +24,7 @@ src/admin/
     EditProductPage.tsx
 ```
 
-## URLs (wired in `src/routes/admin/`)
+## URLs (wired in `client/routes/admin/`)
 
 | URL | Page |
 |-----|------|

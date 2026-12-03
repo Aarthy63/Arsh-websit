@@ -1,0 +1,20 @@
+# Render Blueprint — ARSH website (TanStack Start + Nitro)
+# Dashboard: New → Blueprint → connect https://github.com/Aarthy63/Arsh-websit
+
+services:
+  - type: web
+    name: arsh-website
+    runtime: node
+    region: singapore
+    plan: free
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NITRO_PRESET
+        value: node-server
+      - key: NODE_ENV
+        value: production

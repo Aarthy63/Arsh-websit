@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Heart, Mail, Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
+import { Heart, Instagram, Mail, Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
 
 import { BrandLogo } from "@/components/store/BrandLogo";
 import { useShoppingStore } from "@/hooks/use-shopping-store";
-import { CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_NUMBER } from "@/lib/enquiry";
+import { CONTACT_EMAIL, CONTACT_PHONE, INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/lib/enquiry";
 import { collections } from "@/data/products";
 import { Button } from "@/components/ui/button";
 
@@ -35,7 +35,7 @@ export function StoreHeader() {
             <a href={`mailto:${CONTACT_EMAIL}`} className="hidden items-center gap-2 hover:underline md:inline-flex"><Mail className="size-3" />{CONTACT_EMAIL}</a>
           </div>
           <p className="hidden sm:block">New season arrivals are here!</p>
-          <p className="hidden xl:block">ARSH by Bushraa Sharif</p>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="ARSH by Bushraa Sharif on Instagram" className="hidden items-center gap-2 hover:underline xl:inline-flex"><Instagram className="size-3" />Instagram</a>
         </div>
       </div>
 
@@ -49,10 +49,10 @@ export function StoreHeader() {
             <Link to="/" className={navClass} activeProps={{ className: activeNavClass }}>Home</Link>
             <Link to="/shop" className={navClass} activeProps={{ className: activeNavClass }}>All categories</Link>
             {collections.map((collection) => <Link key={collection.id} to="/shop" search={{ collection: collection.id }} className={navClass} activeProps={{ className: activeNavClass }}>{collection.name}</Link>)}
+            <Link to="/lookbook" className={navClass} activeProps={{ className: activeNavClass }}>Model catalogue</Link>
+            <Link to="/catalogue" className={navClass} activeProps={{ className: activeNavClass }}>Catalogue</Link>
             <Link to="/about" className={navClass} activeProps={{ className: activeNavClass }}>Our story</Link>
             <Link to="/contact" className={navClass} activeProps={{ className: activeNavClass }}>Contact</Link>
-            <Link to="/cart" className={navClass} activeProps={{ className: activeNavClass }}>Cart</Link>
-            <Link to="/wishlist" className={navClass} activeProps={{ className: activeNavClass }}>Wishlist</Link>
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-2">
@@ -121,8 +121,10 @@ export function StoreHeader() {
           <nav aria-label="Mobile navigation" className="absolute inset-x-0 top-full border-t border-primary-foreground/15 bg-card text-card-foreground px-6 py-5 shadow-lift lg:hidden">
             <div className="mx-auto flex max-w-lg flex-col divide-y divide-border">
               <Link to="/" onClick={() => setMenuOpen(false)} className="py-4 text-xs uppercase tracking-widest">Home</Link>
-              <Link to="/shop" onClick={() => setMenuOpen(false)} className="py-4 text-xs uppercase tracking-widest">All collections</Link>
+              <Link to="/shop" onClick={() => setMenuOpen(false)} className="py-4 text-xs uppercase tracking-widest">All categories</Link>
               {collections.map((collection) => <Link key={collection.id} to="/shop" search={{ collection: collection.id }} onClick={() => setMenuOpen(false)} className="py-4 text-xs uppercase">{collection.name}</Link>)}
+              <Link to="/lookbook" onClick={() => setMenuOpen(false)} className="py-4 text-xs uppercase tracking-widest">Model catalogue</Link>
+              <Link to="/catalogue" onClick={() => setMenuOpen(false)} className="py-4 text-xs uppercase tracking-widest">Catalogue</Link>
               <Link to="/about" onClick={() => setMenuOpen(false)} className="py-4 text-xs uppercase tracking-widest">Our story</Link>
               <Link to="/contact" onClick={() => setMenuOpen(false)} className="py-4 text-xs uppercase tracking-widest">Contact</Link>
               <Link to="/cart" onClick={() => setMenuOpen(false)} className="py-4 text-xs uppercase tracking-widest">Cart</Link>

@@ -1,5 +1,5 @@
 /**
- * Imports JPEGs from a folder into `public/images/products/` + `src/assets/products/*.asset.json`.
+ * Imports JPEGs from a folder into `public/images/products/` + `client/assets/products/*.asset.json`.
  * Usage: node scripts/import-whatsapp-images.mjs "C:\path\to\extracted\folder"
  */
 import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
@@ -31,7 +31,7 @@ if (!images.length) {
   process.exit(1);
 }
 
-const assetsOut = join(root, "src", "assets", "products");
+const assetsOut = join(root, "client", "assets", "products");
 const publicOut = join(root, "public", "images", "products");
 await mkdir(assetsOut, { recursive: true });
 await mkdir(publicOut, { recursive: true });
@@ -67,5 +67,5 @@ for (const file of images) {
 }
 
 const manifest = { count: index, importedAt: new Date().toISOString(), source: basename(srcDir) };
-await writeFile(join(root, "src", "assets", "products", "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+await writeFile(join(root, "client", "assets", "products", "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`Imported ${index} product images (product-01 … product-${String(index).padStart(2, "0")}).`);

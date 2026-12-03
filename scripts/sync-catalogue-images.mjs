@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const assetsDir = join(root, "src", "assets");
+const assetsDir = join(root, "client", "assets");
 const productsMetaDir = join(assetsDir, "products");
 const publicImages = join(root, "public", "images");
 const previewHost =

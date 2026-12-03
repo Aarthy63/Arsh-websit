@@ -5,7 +5,7 @@ import { HeroSlider } from "@/components/store/HeroSlider";
 import { ProductCard } from "@/components/store/ProductCard";
 import { getBestSellers, getFeaturedProducts, getNewArrivals } from "@/data/catalogue-helpers";
 import { customerReviews } from "@/data/customer-reviews";
-import { collections, getCollectionId, productPhoto, type CollectionId } from "@/data/products";
+import { getCollectionId, modelCategories, productPhoto, shopCategories, type CollectionId } from "@/data/products";
 import { useCatalogue } from "@/hooks/use-catalogue";
 import { loadAdminCatalogueState } from "@/admin";
 import { Star } from "lucide-react";
@@ -38,6 +38,37 @@ function HomePage() {
   return (
     <>
       <HeroSlider />
+
+      <CategoryShowcase
+        eyebrow="Find your ARSH look"
+        title="Shop by categories"
+        description="Explore the finest in stitched and unstitched fashion. From ready-to-wear elegance to fabric for a custom creation, begin with the category that suits your style."
+        variant="primary"
+        tiles={shopCategories.map((tile) => ({
+          key: tile.id,
+          photo: tile.photo,
+          tagline: tile.tagline,
+          name: tile.name,
+          to: "/shop",
+          search: tile.search,
+        }))}
+      />
+
+      <CategoryShowcase
+        eyebrow="Model catalogue"
+        title="Browse by model categories"
+        description="Every uploaded photograph grouped by collection. Open a model category to see each style in the catalogue, then shop or enquire."
+        variant="light"
+        tiles={modelCategories.map((tile) => ({
+          key: tile.id,
+          photo: tile.photo,
+          tagline: tile.tagline,
+          name: tile.name,
+          to: "/catalogue",
+          hash: tile.id,
+        }))}
+        footerLink={{ label: "View full lookbook", to: "/lookbook" }}
+      />
 
       <section className="border-b border-border bg-gradient-to-r from-primary via-primary/95 to-primary text-primary-foreground">
         <div className="page-shell flex flex-col items-center justify-between gap-6 py-10 sm:flex-row sm:py-12">
@@ -113,29 +144,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="bg-primary py-20 text-primary-foreground sm:py-24">
-        <div className="page-shell">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow text-gold">Find your ARSH look</p>
-            <h2 className="display-title mt-3 text-4xl sm:text-5xl">Shop by collection</h2>
-            <p className="mt-4 text-sm leading-7 text-primary-foreground/65">From ready-to-wear elegance to fabric for a custom creation, begin with the collection that suits your style.</p>
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {collections.map((tile) => (
-              <Link key={tile.id} to="/shop" search={{ collection: tile.id }} className="group relative min-h-[25rem] overflow-hidden">
-                <img src={productPhoto(tile.photo)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/15 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <p className="text-xs text-primary-foreground/65">{tile.subtitle}</p>
-                  <h3 className="mt-2 font-serif text-2xl">{tile.name}</h3>
-                  <span className="mt-4 inline-flex items-center gap-2 border-b border-gold pb-1 text-[0.65rem] uppercase tracking-widest text-gold">Shop now <ArrowRight className="size-3.5" /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="page-shell py-20 text-center sm:py-28">
         <p className="eyebrow text-muted-foreground">ARSH by Bushraa Sharif</p>
         <h2 className="display-title mx-auto mt-4 max-w-4xl text-4xl sm:text-5xl">Elegant ethnic wear, chosen with a personal touch</h2>
@@ -205,6 +213,73 @@ function NewsletterSection() {
             Subscribe
           </button>
         </form>
+      </div>
+    </section>
+  );
+}
+
+type CategoryTile = {
+  key: string;
+  photo: number;
+  tagline: string;
+  name: string;
+  to: "/shop" | "/catalogue" | "/lookbook";
+  search?: { collection?: CollectionId; q?: string; priceMax?: number };
+  hash?: string;
+};
+
+function CategoryShowcase({
+  eyebrow,
+  title,
+  description,
+  variant,
+  tiles,
+  footerLink,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  variant: "primary" | "light";
+  tiles: CategoryTile[];
+  footerLink?: { label: string; to: "/lookbook" };
+}) {
+  const primary = variant === "primary";
+  return (
+    <section className={primary ? "bg-primary py-16 text-primary-foreground sm:py-20" : "border-y border-border bg-secondary/45 py-16 sm:py-20"}>
+      <div className="page-shell">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className={`eyebrow ${primary ? "text-gold" : "text-muted-foreground"}`}>{eyebrow}</p>
+          <h2 className="display-title mt-3 text-4xl sm:text-5xl">{title}</h2>
+          <p className={`mt-4 text-sm leading-7 ${primary ? "text-primary-foreground/65" : "text-muted-foreground"}`}>{description}</p>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {tiles.map((tile) => (
+            <Link
+              key={tile.key}
+              to={tile.to}
+              {...(tile.search ? { search: tile.search } : {})}
+              {...(tile.hash ? { hash: tile.hash } : {})}
+              className="group relative min-h-[20rem] overflow-hidden"
+            >
+              <img src={productPhoto(tile.photo)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-105" />
+              <div className={`absolute inset-0 bg-gradient-to-t ${primary ? "from-primary via-primary/15" : "from-primary/90 via-primary/20"} to-transparent`} />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-primary-foreground">
+                <p className="text-xs text-primary-foreground/65">{tile.tagline}</p>
+                <h3 className="mt-2 font-serif text-2xl uppercase tracking-wide">{tile.name}</h3>
+                <span className="mt-4 inline-flex items-center gap-2 border-b border-gold pb-1 text-[0.65rem] uppercase tracking-widest text-gold">
+                  {tile.to === "/shop" ? "Shop now" : "View models"} <ArrowRight className="size-3.5" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        {footerLink ? (
+          <div className="mt-10 text-center">
+            <Link to={footerLink.to} className="button-outline">
+              {footerLink.label} <ArrowRight className="inline size-4" />
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

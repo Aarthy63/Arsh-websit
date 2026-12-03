@@ -2,6 +2,10 @@ export const WHATSAPP_NUMBER = "919923358809";
 export const CONTACT_PHONE = "+91 9923358809";
 export const CONTACT_EMAIL = "bushraazsharif@gmail.com";
 
+/** ARSH by Bushraa Sharif social profile (no trailing slash duplication). */
+export const INSTAGRAM_HANDLE = "@arshbybushraasharif_";
+export const INSTAGRAM_URL = "https://www.instagram.com/arshbybushraasharif_/";
+
 export type EnquiryProduct = {
   name: string;
   code: string;

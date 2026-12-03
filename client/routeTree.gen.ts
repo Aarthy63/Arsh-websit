@@ -13,8 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CartRouteImport } from './routes/cart'
+import { Route as CatalogueRouteImport } from './routes/catalogue'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as LookbookRouteImport } from './routes/lookbook'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as WishlistRouteImport } from './routes/wishlist'
@@ -45,6 +47,11 @@ const CartRoute = CartRouteImport.update({
   path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogueRoute = CatalogueRouteImport.update({
+  id: '/catalogue',
+  path: '/catalogue',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
@@ -53,6 +60,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LookbookRoute = LookbookRouteImport.update({
+  id: '/lookbook',
+  path: '/lookbook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaymentRoute = PaymentRouteImport.update({
@@ -106,8 +118,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
+  '/catalogue': typeof CatalogueRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
+  '/lookbook': typeof LookbookRoute
   '/payment': typeof PaymentRoute
   '/shop': typeof ShopRoute
   '/wishlist': typeof WishlistRoute
@@ -122,8 +136,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/cart': typeof CartRoute
+  '/catalogue': typeof CatalogueRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
+  '/lookbook': typeof LookbookRoute
   '/payment': typeof PaymentRoute
   '/shop': typeof ShopRoute
   '/wishlist': typeof WishlistRoute
@@ -140,8 +156,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
+  '/catalogue': typeof CatalogueRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
+  '/lookbook': typeof LookbookRoute
   '/payment': typeof PaymentRoute
   '/shop': typeof ShopRoute
   '/wishlist': typeof WishlistRoute
@@ -159,8 +177,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/cart'
+    | '/catalogue'
     | '/checkout'
     | '/contact'
+    | '/lookbook'
     | '/payment'
     | '/shop'
     | '/wishlist'
@@ -175,8 +195,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/cart'
+    | '/catalogue'
     | '/checkout'
     | '/contact'
+    | '/lookbook'
     | '/payment'
     | '/shop'
     | '/wishlist'
@@ -192,8 +214,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/cart'
+    | '/catalogue'
     | '/checkout'
     | '/contact'
+    | '/lookbook'
     | '/payment'
     | '/shop'
     | '/wishlist'
@@ -210,8 +234,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   CartRoute: typeof CartRoute
+  CatalogueRoute: typeof CatalogueRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
+  LookbookRoute: typeof LookbookRoute
   PaymentRoute: typeof PaymentRoute
   ShopRoute: typeof ShopRoute
   WishlistRoute: typeof WishlistRoute
@@ -248,6 +274,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogue': {
+      id: '/catalogue'
+      path: '/catalogue'
+      fullPath: '/catalogue'
+      preLoaderRoute: typeof CatalogueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/checkout': {
       id: '/checkout'
       path: '/checkout'
@@ -260,6 +293,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lookbook': {
+      id: '/lookbook'
+      path: '/lookbook'
+      fullPath: '/lookbook'
+      preLoaderRoute: typeof LookbookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/payment': {
@@ -351,8 +391,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   CartRoute: CartRoute,
+  CatalogueRoute: CatalogueRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
+  LookbookRoute: LookbookRoute,
   PaymentRoute: PaymentRoute,
   ShopRoute: ShopRoute,
   WishlistRoute: WishlistRoute,

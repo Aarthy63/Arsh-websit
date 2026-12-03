@@ -35,7 +35,9 @@ export function AdminProductRow({
       </td>
       <td className="px-3 py-3">
         <div className="flex items-center gap-3">
-          <img src={productPhoto(product.photos[0] ?? 1)} alt="" className={`size-12 bg-zinc-800 ${catalogueProductImageClass}`} />
+          <div className="size-12 shrink-0 overflow-hidden bg-zinc-800">
+            <img src={productPhoto(product.photos[0] ?? 1)} alt="" className={catalogueProductImageClass} />
+          </div>
           <div>
             <p className="font-medium">{product.name}</p>
             <p className="text-xs text-zinc-500">

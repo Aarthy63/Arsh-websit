@@ -13,6 +13,10 @@
 - [x] Verify browsing, product prices, WhatsApp enquiries, and mobile layouts
 
 ## Complete sample catalogue
-- [ ] Add reference-style category collections with matching uploaded photos
-- [ ] Expand product descriptions, specifications and order enquiry details
-- [ ] Verify category browsing, galleries and complete WhatsApp order enquiries
+- [x] Add reference-style category collections with matching uploaded photos
+- [x] Expand product descriptions, specifications and order enquiry details
+- [x] Verify category browsing, galleries and complete WhatsApp order enquiries
+
+## Reference category grid & social profile
+- [x] Add the reference-style six-tile "Shop by categories" section backed by real catalogue filters
+- [x] Link the client Instagram profile from the header strip, footer and contact page

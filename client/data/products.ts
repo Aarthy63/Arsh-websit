@@ -5,7 +5,7 @@ const photoModules = import.meta.glob("../assets/products/*.asset.json", {
   import: "default",
 }) as Record<string, { url: string; original_filename: string }>;
 
-/** WhatsApp catalogue import: product-01 … product-20 in `src/assets/products/`. */
+/** WhatsApp catalogue import: product-01 … product-20 in `client/assets/products/`. */
 export const CATALOGUE_PHOTO_MAX = 20;
 
 export function productPhoto(number: number) {
@@ -189,6 +189,39 @@ export const collections = [
 ] as const;
 
 export type CollectionId = (typeof collections)[number]["id"];
+
+export type ShopCategorySearch = {
+  collection?: CollectionId;
+  q?: string;
+  priceMax?: number;
+};
+
+/**
+ * Reference-style "Shop by categories" tiles. Every tile maps to real catalogue
+ * filters so the grid, navigation and collection pages never disagree.
+ */
+export const shopCategories: {
+  id: string;
+  name: string;
+  tagline: string;
+  photo: number;
+  search: ShopCategorySearch;
+}[] = [
+  { id: "stitched-lawn", name: "Stitched lawn", tagline: "Elegance redefined", photo: 20, search: { collection: "stitched-lawn" } },
+  { id: "stitched-formals", name: "Stitched formals", tagline: "Everyday essentials", photo: 15, search: { collection: "stitched-formals" } },
+  { id: "unstitched-lawn", name: "Unstitched lawn", tagline: "Style it your way", photo: 9, search: { collection: "unstitched-lawn" } },
+  { id: "festive-edit", name: "Festive edit", tagline: "Celebration ready", photo: 11, search: { q: "festive" } },
+  { id: "new-arrivals", name: "New arrivals", tagline: "Just landed", photo: 5, search: { q: "new" } },
+  { id: "under-3000", name: "Under ₹3,000", tagline: "Everyday pricing", photo: 18, search: { priceMax: 3000 } },
+];
+
+/** Homepage model lookbook tiles — one per storefront collection, grouped photographs. */
+export const modelCategories = collections.map((collection) => ({
+  id: collection.id,
+  name: collection.name,
+  tagline: collection.subtitle,
+  photo: collection.photo,
+}));
 
 export function getCollectionId(product: Product): CollectionId {
   if (product.category === "unstitched") return "unstitched-lawn";

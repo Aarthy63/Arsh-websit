@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
 
 import { BrandLogo } from "@/components/store/BrandLogo";
-import { buildWhatsAppUrl, CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_NUMBER } from "@/lib/enquiry";
+import { buildWhatsAppUrl, CONTACT_EMAIL, CONTACT_PHONE, INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/lib/enquiry";
 
 export function StoreFooter() {
   return (
@@ -18,12 +18,16 @@ export function StoreFooter() {
           <h2 className="eyebrow text-gold">Useful links</h2>
           <div className="mt-5 flex flex-col items-start gap-3 text-sm text-primary-foreground/75">
             <Link to="/" className="hover:text-gold">Home</Link>
-            <Link to="/shop" className="hover:text-gold">Shop all</Link>
+            <Link to="/shop" className="hover:text-gold">Shop all categories</Link>
+            <Link to="/lookbook" className="hover:text-gold">Model catalogue</Link>
+            <Link to="/catalogue" className="hover:text-gold">Full catalogue</Link>
             <Link to="/about" className="hover:text-gold">Our story</Link>
             <Link to="/contact" className="hover:text-gold">Contact us</Link>
             <Link to="/cart" className="hover:text-gold">Cart</Link>
             <Link to="/wishlist" className="hover:text-gold">Wishlist</Link>
-            <Link to="/admin/login" className="text-primary-foreground/50 hover:text-gold">Store admin</Link>
+            <Link to="/admin/login" className="text-primary-foreground/50 hover:text-gold">
+              Store admin <span className="font-mono text-[0.62rem] text-primary-foreground/35">/admin/login</span>
+            </Link>
           </div>
         </div>
         <div>
@@ -52,9 +56,14 @@ export function StoreFooter() {
           >
             <MessageCircle className="size-4" /> Start a WhatsApp enquiry <ArrowUpRight className="size-4" />
           </a>
-          <p className="mt-8 inline-flex items-center gap-2 text-xs text-primary-foreground/50">
-            <Instagram className="size-4" /> ARSH by Bushraa Sharif
-          </p>
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-8 inline-flex items-center gap-2 text-xs text-primary-foreground/60 transition-colors hover:text-gold"
+          >
+            <Instagram className="size-4" /> {INSTAGRAM_HANDLE}
+          </a>
         </div>
       </div>
       <div className="border-t border-primary-foreground/15">

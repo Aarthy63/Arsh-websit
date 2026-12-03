@@ -13,14 +13,23 @@ import path from "node:path";
 export default defineConfig({
   vite: {
     resolve: {
-      alias: {
-        "@/admin": path.resolve(process.cwd(), "admin"),
-      },
+      tsconfigPaths: true,
+      // More specific `@/admin` must come before `@` or imports resolve under `client/admin`.
+      alias: [
+        {
+          find: /^@\/admin(\/.*)?$/,
+          replacement: `${path.resolve(process.cwd(), "admin")}$1`,
+        },
+        {
+          find: /^@\//,
+          replacement: `${path.resolve(process.cwd(), "client")}/`,
+        },
+      ],
     },
   },
   tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
+    srcDirectory: "client",
+    // SSR error wrapper entry (client/server.ts); nitro/vite builds from this
     server: { entry: "server" },
   },
 });

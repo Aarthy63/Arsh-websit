@@ -2,8 +2,8 @@
   "include": [
     "admin/**/*.ts",
     "admin/**/*.tsx",
-    "src/**/*.ts",
-    "src/**/*.tsx",
+    "client/**/*.ts",
+    "client/**/*.tsx",
     "vite.config.ts",
     "vitest.config.ts",
     "eslint.config.js"
@@ -34,7 +34,7 @@
     "paths": {
       "@/admin": ["./admin"],
       "@/admin/*": ["./admin/*"],
-      "@/*": ["./src/*"]
+      "@/*": ["./client/*"]
     }
   }
 }
