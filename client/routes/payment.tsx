@@ -6,7 +6,8 @@ import { formatProductPrice, getProduct } from "@/data/products";
 import { useShoppingStore } from "@/hooks/use-shopping-store";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { loadCheckoutDraft } from "@/lib/checkout-draft";
-import { estimateDeliveryFee } from "@/lib/order-totals";
+import { calculateOrderTotals, estimateDeliveryFee } from "@/lib/order-totals";
+import { generateOrderNumber, saveOrder, type OrderItem } from "@/lib/orders";
 import { defaultCartLineDetails } from "@/lib/shopping-storage";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, CreditCard, Landmark, Smartphone, XCircle } from "lucide-react";
@@ -30,11 +31,13 @@ const PAYMENT_OPTIONS: { id: PaymentMethod; label: string; icon: typeof Smartpho
 
 function PaymentPage() {
   const navigate = useNavigate();
-  const { cartSlugs, cart } = useShoppingStore();
+  const { cartSlugs, cart, clearCart } = useShoppingStore();
   const draft = loadCheckoutDraft();
   const [method, setMethod] = useState<PaymentMethod>("razorpay");
   const [phase, setPhase] = useState<PaymentPhase>("select");
-  const [txnId, setTxnId] = useState("");
+  const [orderNumber, setOrderNumber] = useState("");
+  const [placedAt, setPlacedAt] = useState("");
+  const [saveError, setSaveError] = useState("");
 
   const lines = cartSlugs
     .map((slug) => {
@@ -46,6 +49,7 @@ function PaymentPage() {
 
   const deliveryFee = estimateDeliveryFee(draft.shippingPostcode, draft.deliveryMethod);
   const totalsItems = lines.map(({ product, details }) => ({ price: product.price, quantity: details.quantity }));
+  const totals = calculateOrderTotals(totalsItems, draft.couponCode, deliveryFee);
 
   useEffect(() => {
     if (lines.length === 0) {
@@ -53,16 +57,55 @@ function PaymentPage() {
     }
   }, [lines.length, navigate]);
 
-  function simulatePayment(outcome: "success" | "failure") {
+  async function placeOrder(outcome: "success" | "failure") {
     setPhase("processing");
-    window.setTimeout(() => {
-      if (outcome === "success") {
-        setTxnId(`ARSH-${Date.now().toString(36).toUpperCase()}`);
-        setPhase("success");
-      } else {
-        setPhase("failure");
-      }
-    }, 1600);
+    setSaveError("");
+
+    const items: OrderItem[] = lines.map(({ product, details }) => ({
+      slug: product.slug,
+      name: product.name,
+      code: product.code,
+      price: product.price,
+      quantity: details.quantity,
+      size: details.size,
+    }));
+
+    const record = {
+      order_number: generateOrderNumber(),
+      customer_name: draft.fullName.trim() || "Guest",
+      customer_phone: draft.phone.trim(),
+      customer_email: draft.email.trim(),
+      shipping_address: draft.shippingAddress.trim(),
+      shipping_city: draft.shippingCity.trim(),
+      shipping_postcode: draft.shippingPostcode.trim(),
+      billing_same_as_shipping: draft.billingSameAsShipping,
+      billing_address: draft.billingSameAsShipping ? "" : draft.billingAddress.trim(),
+      delivery_method: draft.deliveryMethod,
+      coupon_code: draft.couponCode.trim().toUpperCase(),
+      items,
+      subtotal: totals.subtotal,
+      discount: totals.discount,
+      delivery_fee: totals.delivery,
+      total: totals.total,
+      payment_method: method,
+      payment_status: (outcome === "success" ? "paid" : "failed") as "paid" | "failed",
+    };
+
+    try {
+      const placed = await saveOrder(record);
+      setOrderNumber(placed.order_number);
+      setPlacedAt(new Date(placed.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }));
+      if (outcome === "success") setPhase("success");
+      else setPhase("failure");
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Could not save your order. Please try again.");
+      setPhase("select");
+    }
+  }
+
+  function clearAfterSuccess() {
+    clearCart();
+    void navigate({ to: "/cart", search: { placed: "1" } });
   }
 
   if (lines.length === 0) {
@@ -73,25 +116,33 @@ function PaymentPage() {
     return (
       <div className="page-shell flex min-h-[50vh] flex-col items-center justify-center py-20 text-center">
         <div className="h-10 w-10 animate-spin rounded-full border-2 border-accent border-t-transparent" aria-hidden />
-        <h1 className="mt-6 font-serif text-2xl">Processing payment…</h1>
+        <h1 className="mt-6 font-serif text-2xl">Placing your order…</h1>
         <p className="mt-2 text-sm text-muted-foreground">Please do not close this page.</p>
       </div>
     );
   }
 
   if (phase === "success") {
-    const whatsappText = `Hi ARSH, I completed checkout preview (Txn ${txnId}). Please confirm my order and payment.`;
+    const whatsappText = `Hi ARSH, I placed order ${orderNumber} on the website. Please confirm my order and delivery.`;
     return (
       <div className="page-shell py-16">
         <div className="mx-auto max-w-lg border border-border bg-card p-8 text-center">
           <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" strokeWidth={1.5} />
-          <h1 className="mt-4 font-serif text-3xl">Payment successful</h1>
-          <p className="mt-2 text-sm text-muted-foreground">This is a UI preview. ARSH will confirm stock, delivery and final amount.</p>
+          <h1 className="mt-4 font-serif text-3xl">Order placed</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Your order is saved. ARSH will confirm stock, delivery and final amount on WhatsApp.
+          </p>
           <dl className="mt-6 space-y-2 text-left text-sm">
             <div className="flex justify-between border-b border-border py-2">
-              <dt className="text-muted-foreground">Transaction ID</dt>
-              <dd className="font-mono text-xs">{txnId}</dd>
+              <dt className="text-muted-foreground">Order number</dt>
+              <dd className="font-mono text-xs">{orderNumber}</dd>
             </div>
+            {placedAt ? (
+              <div className="flex justify-between border-b border-border py-2">
+                <dt className="text-muted-foreground">Placed</dt>
+                <dd>{placedAt}</dd>
+              </div>
+            ) : null}
             <div className="flex justify-between border-b border-border py-2">
               <dt className="text-muted-foreground">Method</dt>
               <dd className="capitalize">{method === "razorpay" ? "Razorpay" : method}</dd>
@@ -101,11 +152,11 @@ function PaymentPage() {
               <dd>{draft.fullName || "—"}</dd>
             </div>
           </dl>
-          <Button type="button" className="button-gold mt-8 min-h-12 w-full" onClick={() => void navigate({ to: "/cart", search: { placed: "1" } })}>
+          <Button type="button" className="button-gold mt-8 min-h-12 w-full" onClick={clearAfterSuccess}>
             View order confirmation
           </Button>
           <a href={buildWhatsAppUrl(whatsappText)} target="_blank" rel="noreferrer" className="mt-3 block text-[0.65rem] uppercase tracking-widest text-muted-foreground hover:text-foreground">
-            Send details on WhatsApp
+            Send order number on WhatsApp
           </a>
         </div>
       </div>
@@ -113,18 +164,19 @@ function PaymentPage() {
   }
 
   if (phase === "failure") {
+    const whatsappText = `Hi ARSH, my payment for order ${orderNumber} failed on the website. Please help me complete it.`;
     return (
       <div className="page-shell py-16">
         <div className="mx-auto max-w-lg border border-border bg-card p-8 text-center">
           <XCircle className="mx-auto h-12 w-12 text-destructive" strokeWidth={1.5} />
           <h1 className="mt-4 font-serif text-3xl">Payment failed</h1>
-          <p className="mt-2 text-sm text-muted-foreground">No charge was made in this preview. Try again or message ARSH on WhatsApp.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Your order {orderNumber} was saved but payment did not go through. ARSH can help you complete it.</p>
           <Button type="button" className="button-gold mt-8 min-h-12 w-full" onClick={() => setPhase("select")}>
             Try again
           </Button>
-          <Link to="/checkout" className="mt-3 block text-[0.65rem] uppercase tracking-widest text-muted-foreground hover:text-foreground">
-            Back to checkout
-          </Link>
+          <a href={buildWhatsAppUrl(whatsappText)} target="_blank" rel="noreferrer" className="mt-3 block text-[0.65rem] uppercase tracking-widest text-muted-foreground hover:text-foreground">
+            Ask ARSH on WhatsApp
+          </a>
         </div>
       </div>
     );
@@ -199,7 +251,7 @@ function PaymentPage() {
                 </div>
                 <span className="rounded bg-[#072654] px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-white">Razorpay</span>
               </div>
-              <p className="mt-4 text-sm text-muted-foreground">Clicking Pay now opens a simulated gateway step. Production uses server-side order creation and Razorpay Checkout.</p>
+              <p className="mt-4 text-sm text-muted-foreground">Clicking Pay now places your order and records it for ARSH. Production uses server-side order creation and Razorpay Checkout.</p>
             </section>
           ) : null}
 
@@ -221,20 +273,21 @@ function PaymentPage() {
             itemCount={lines.length}
             action={
               <>
-                <Button type="button" className="button-gold min-h-13 w-full" onClick={() => simulatePayment("success")}>
+                <Button type="button" className="button-gold min-h-13 w-full" onClick={() => void placeOrder("success")}>
                   Pay now
                 </Button>
-                <Button type="button" variant="outline" className="mt-2 min-h-11 w-full rounded-none" onClick={() => simulatePayment("failure")}>
+                <Button type="button" variant="outline" className="mt-2 min-h-11 w-full rounded-none" onClick={() => void placeOrder("failure")}>
                   Simulate failure (preview)
                 </Button>
                 <Link to="/checkout" className="mt-3 block text-center text-[0.65rem] uppercase tracking-widest text-muted-foreground hover:text-foreground">
                   Back to checkout
                 </Link>
+                {saveError ? <p className="mt-3 text-center text-xs text-destructive">{saveError}</p> : null}
               </>
             }
           />
           <p className="text-center text-[0.65rem] text-muted-foreground">
-            Order total preview: {formatProductPrice(totalsItems.reduce((s, i) => s + i.price * i.quantity, 0) + deliveryFee)}
+            Order total preview: {formatProductPrice(totals.total)}
           </p>
         </div>
       </div>
