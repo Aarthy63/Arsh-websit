@@ -2,12 +2,12 @@ import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ShoppingBag, Trash2 } from "lucide-react";
 
+import { CatalogueProductImage } from "@/components/store/CatalogueProductImage";
 import { CartLineEditor } from "@/components/store/CartLineEditor";
 import { CouponField } from "@/components/store/CouponField";
 import { OrderPlacedPanel } from "@/components/store/OrderPlacedPanel";
 import { OrderTotalsCard } from "@/components/store/OrderTotalsCard";
-import { catalogueProductImageClass } from "@/lib/catalogue-assets";
-import { formatProductPrice, getProduct, productPhoto, type Product } from "@/data/products";
+import { formatProductPrice, getProduct, type Product } from "@/data/products";
 import { useShoppingStore } from "@/hooks/use-shopping-store";
 import { parseOrderPlaced } from "@/lib/cart-search";
 import { loadCheckoutDraft, saveCheckoutDraft } from "@/lib/checkout-draft";
@@ -101,11 +101,9 @@ function CartPage() {
               <article key={product.slug} className="border border-border bg-card p-5 sm:p-7">
                 <div className="flex flex-col gap-5 sm:flex-row">
                   <Link to="/products/$slug" params={{ slug: product.slug }} className="w-full max-w-[9rem] shrink-0">
-                    <img
-                      src={productPhoto(product.photos[0] ?? 1)}
-                      alt={product.name}
-                      className={`aspect-[3/4] w-full bg-muted ${catalogueProductImageClass}`}
-                    />
+                    <div className="aspect-[3/4] w-full bg-muted">
+                      <CatalogueProductImage photo={product.photos[0] ?? 1} alt={product.name} loading="lazy" />
+                    </div>
                   </Link>
                   <div className="min-w-0 flex-1">
                     <p className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">{product.code}</p>

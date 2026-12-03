@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { CATALOGUE_PHOTO_MAX, collections, formatProductPrice, getCollectionId, productPhoto, products } from "@/data/products";
+import {
+  CATALOGUE_PHOTO_MAX,
+  collections,
+  formatProductPrice,
+  getCollectionId,
+  productPhoto,
+  productPhotoSources,
+  products,
+} from "@/data/products";
 
 describe("ARSH product catalogue", () => {
   it("places stitched everyday, stitched festive and unstitched products in their matching collections", () => {
@@ -42,7 +50,8 @@ describe("ARSH product catalogue", () => {
   it("resolves an uploaded image URL for every gallery photo", () => {
     for (const product of products) {
       for (const photo of product.photos) {
-        expect(productPhoto(photo)).toMatch(/^\/images\/products\/product-\d{2}\.(webp|jpe?g)$/);
+        expect(productPhoto(photo)).toMatch(/^\/images\/products\/product-\d{2}-cutout\.webp$/);
+        expect(productPhotoSources(photo).length).toBeGreaterThanOrEqual(1);
       }
     }
   });

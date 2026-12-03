@@ -50,3 +50,14 @@ npm run import:whatsapp -- "C:\path\to\extracted\images"
 ```
 
 Then restart `npm run dev`. For Lovable-hosted assets, run `npm run sync:images` after uploads there.
+
+### Dress-only photos (remove rug / floor background)
+
+Flat-lay WhatsApp shots often include a white rug and blue cloth. To show **only the outfit** on the site:
+
+```sh
+npm run sync:images          # if JPEGs are not in public/images/products yet
+npm run cutout:products      # writes product-01-cutout.webp … product-20-cutout.webp
+```
+
+The shop prefers `*-cutout.webp` automatically and falls back to the original JPEG if a cutout is missing.

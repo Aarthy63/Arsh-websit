@@ -2,8 +2,8 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Heart, Plus, Trash2 } from "lucide-react";
 
 import { OrderDetailsSummary } from "@/components/store/OrderDetailsSummary";
-import { catalogueProductImageClass } from "@/lib/catalogue-assets";
-import { formatProductPrice, productPhoto, type Product } from "@/data/products";
+import { CatalogueProductImage } from "@/components/store/CatalogueProductImage";
+import { formatProductPrice, type Product } from "@/data/products";
 import { Button } from "@/components/ui/button";
 import { useShoppingStore } from "@/hooks/use-shopping-store";
 import { defaultCartLineDetails } from "@/lib/shopping-storage";
@@ -15,9 +15,11 @@ type ProductCardProps = {
   cartSearchFrom?: "/shop";
   /** Hide colour line under the image (e.g. on product detail “related” row). */
   hideColor?: boolean;
+  /** Bordered card with “View details” — homepage / showcase grids. */
+  showcase?: boolean;
 };
 
-export function ProductCard({ product, priority = false, cartSearchFrom, hideColor = false }: ProductCardProps) {
+export function ProductCard({ product, priority = false, cartSearchFrom, hideColor = false, showcase = false }: ProductCardProps) {
   const navigate = useNavigate();
   const { inCart, inWishlist, addToCart, removeFromCart, setCartOpen, toggleWishlist, getCartLine } = useShoppingStore();
   const selected = inCart(product.slug);
@@ -36,16 +38,40 @@ export function ProductCard({ product, priority = false, cartSearchFrom, hideCol
     setCartOpen(true);
   }
 
+  if (showcase) {
+    return (
+      <article className="group min-w-0 overflow-hidden rounded-lg border border-border bg-card shadow-soft transition hover:shadow-lift">
+        <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
+          <div className="aspect-[3/4] overflow-hidden bg-muted transition duration-500 group-hover:scale-[1.02]">
+            <CatalogueProductImage
+              photo={product.photos[0] ?? 1}
+              alt={product.name}
+              loading={priority ? "eager" : "lazy"}
+            />
+          </div>
+        </Link>
+        <div className="border-t border-border px-3 py-3 text-center">
+          <p className="line-clamp-2 font-medium text-sm leading-snug">{product.name}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{formatProductPrice(product.price)}</p>
+          <Button asChild className="button-plum mt-3 h-9 w-full text-xs">
+            <Link to="/products/$slug" params={{ slug: product.slug }}>
+              View details
+            </Link>
+          </Button>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article className="group min-w-0">
       <div className="relative overflow-hidden bg-muted">
         <Link to="/products/$slug" params={{ slug: product.slug }} aria-label={`View ${product.name}`}>
-          <div className="aspect-[3/4] overflow-hidden">
-            <img
-              src={productPhoto(product.photos[0] ?? 1)}
+          <div className="aspect-[3/4] overflow-hidden transition duration-700 ease-out group-hover:scale-[1.02]">
+            <CatalogueProductImage
+              photo={product.photos[0] ?? 1}
               alt={product.name}
               loading={priority ? "eager" : "lazy"}
-              className={`${catalogueProductImageClass} transition duration-700 ease-out group-hover:scale-[1.02]`}
             />
           </div>
         </Link>

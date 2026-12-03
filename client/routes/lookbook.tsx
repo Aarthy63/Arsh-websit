@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import { displayForPhoto, formatProductPrice, galleryPhotosForProduct, productPhoto } from "@/data/products";
+import { CatalogueProductImage } from "@/components/store/CatalogueProductImage";
+import { displayForPhoto, formatProductPrice, galleryPhotosForProduct } from "@/data/products";
 import { useCatalogue } from "@/hooks/use-catalogue";
 
 export const Route = createFileRoute("/lookbook")({
@@ -38,12 +39,11 @@ function LookbookPage() {
         <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
           {looks.map(({ product, photo, view }, index) => (
             <figure key={`${product.slug}-${photo}`} className="mb-5 break-inside-avoid">
-              <Link to="/products/$slug" params={{ slug: product.slug }} className="group block overflow-hidden bg-muted">
-                <img
-                  src={productPhoto(photo)}
+              <Link to="/products/$slug" params={{ slug: product.slug }} className="group block overflow-hidden bg-muted transition duration-700 ease-out hover:scale-[1.01]">
+                <CatalogueProductImage
+                  photo={photo}
                   alt={`${product.name} — ${view.caption}`}
                   loading={index < 3 ? "eager" : "lazy"}
-                  className="w-full transition duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </Link>
               <figcaption className="mt-3 flex items-start justify-between gap-3">

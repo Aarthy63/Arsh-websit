@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart, ShoppingBag, Trash2 } from "lucide-react";
 
-import { catalogueProductImageClass } from "@/lib/catalogue-assets";
-import { formatProductPrice, getProduct, productPhoto } from "@/data/products";
+import { CatalogueProductImage } from "@/components/store/CatalogueProductImage";
+import { formatProductPrice, getProduct } from "@/data/products";
 import { useShoppingStore } from "@/hooks/use-shopping-store";
 import { Button } from "@/components/ui/button";
 
@@ -47,11 +47,9 @@ function WishlistPage() {
           {items.map((product) => (
             <article key={product.slug} className="border border-border bg-card">
               <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
-                <img
-                  src={productPhoto(product.photos[0] ?? 1)}
-                  alt={product.name}
-                  className={`aspect-[3/4] w-full bg-muted ${catalogueProductImageClass}`}
-                />
+                <div className="aspect-[3/4] w-full bg-muted">
+                  <CatalogueProductImage photo={product.photos[0] ?? 1} alt={product.name} loading="lazy" />
+                </div>
               </Link>
               <div className="p-5">
                 <p className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">{product.code}</p>

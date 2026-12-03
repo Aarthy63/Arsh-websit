@@ -3,8 +3,8 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ShoppingBag, Trash2, X } from "lucide-react";
 
 import { CartLineEditor } from "@/components/store/CartLineEditor";
-import { catalogueProductImageClass } from "@/lib/catalogue-assets";
-import { formatProductPrice, getProduct, productPhoto } from "@/data/products";
+import { CatalogueProductImage } from "@/components/store/CatalogueProductImage";
+import { formatProductPrice, getProduct } from "@/data/products";
 import { useShoppingStore } from "@/hooks/use-shopping-store";
 import { defaultCartLineDetails } from "@/lib/shopping-storage";
 import { Button } from "@/components/ui/button";
@@ -68,7 +68,9 @@ export function EnquiryDrawer() {
                 <div key={product.slug} className="border-b border-border pb-6">
                   <div className="flex gap-4">
                     <Link to="/products/$slug" params={{ slug: product.slug }} onClick={() => setCartOpen(false)} className="w-20 shrink-0">
-                      <img src={productPhoto(product.photos[0] ?? 1)} alt={product.name} className={`aspect-[3/4] w-full bg-muted ${catalogueProductImageClass}`} />
+                      <div className="aspect-[3/4] w-full bg-muted">
+                        <CatalogueProductImage photo={product.photos[0] ?? 1} alt={product.name} loading="lazy" />
+                      </div>
                     </Link>
                     <div className="min-w-0 flex-1 py-1">
                       <p className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">{product.code}</p>

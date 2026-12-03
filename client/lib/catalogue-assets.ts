@@ -3,8 +3,8 @@ type UploadedAsset = {
   original_filename: string;
 };
 
-/** Show the full upload without cropping people, rug edges, or alternate hover swaps. */
-export const catalogueProductImageClass = "size-full object-contain object-center";
+/** Prefer `CatalogueProductImage` for dress-focused crops. Legacy class for bare imgs. */
+export const catalogueProductImageClass = "size-full object-cover object-[50%_35%]";
 
 /** Local copies in `public/images/` (see `npm run sync:images`). */
 export function catalogueAssetUrl(asset: UploadedAsset, folder?: string): string {

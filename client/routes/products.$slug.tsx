@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 
+import { CatalogueProductImage } from "@/components/store/CatalogueProductImage";
 import { CartAddedBanner } from "@/components/store/CartAddedBanner";
 import { ProductCard } from "@/components/store/ProductCard";
 import { useShoppingStore } from "@/hooks/use-shopping-store";
@@ -12,7 +13,6 @@ import {
   getCollectionId,
   getProduct,
   getProductDetails,
-  productPhoto,
 } from "@/data/products";
 import { useCatalogue } from "@/hooks/use-catalogue";
 import { ProductOrderOptions } from "@/components/store/ProductOrderOptions";
@@ -91,16 +91,17 @@ function ProductPage() {
           <div className="fine-scrollbar order-2 flex gap-3 overflow-x-auto sm:order-1 sm:max-h-[42rem] sm:flex-col sm:overflow-y-auto">
             {galleryPhotos.map((photo, index) => (
               <Button variant="ghost" key={`${photo}-${index}`} type="button" onClick={() => setSelectedPhoto(index)} aria-label={`View photo ${index + 1} of ${product.name}`} aria-pressed={selectedPhoto === index} className={`h-auto w-20 shrink-0 overflow-hidden rounded-none border-2 p-0 transition-colors sm:w-full ${selectedPhoto === index ? "border-accent" : "border-transparent opacity-65 hover:opacity-100"}`}>
-                <img src={productPhoto(photo)} alt="" className="aspect-[3/4] size-full bg-background object-contain object-top" />
+                <CatalogueProductImage photo={photo} alt="" className="aspect-[3/4] bg-background" loading="lazy" />
               </Button>
             ))}
           </div>
           <div className="relative order-1 w-full min-w-0 sm:order-2">
             <div className="aspect-[3/4] w-full overflow-hidden bg-background">
-              <img
-                src={productPhoto(currentPhoto)}
+              <CatalogueProductImage
+                photo={currentPhoto}
                 alt={`${product.name}, view ${selectedPhoto + 1}`}
-                className="size-full object-contain object-top"
+                className="bg-background"
+                loading="eager"
               />
             </div>
             {galleryPhotos.length > 1 ? (

@@ -1,73 +1,176 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Eye, HeartHandshake, MessageCircle, Sparkles } from "lucide-react";
-
-import { productPhoto } from "@/data/products";
+import { createFileRoute } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { BookOpen, Heart, ShieldCheck, Sparkles, Sun, Users } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "Our Story & Approach | ARSH by Bushraa Sharif" },
-      { name: "description", content: "Discover the personal, detail-first shopping approach behind ARSH by Bushraa Sharif's ethnic wear collection." },
-      { property: "og:title", content: "The ARSH by Bushraa Sharif Approach" },
-      { property: "og:description", content: "Elegant ethnic wear with personal assistance and real product photographs." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "About Us | Your Little One" },
+      { name: "description", content: "Learn about Your Little One — our vision, mission, teaching philosophy and caring team." },
     ],
   }),
   component: AboutPage,
 });
 
-function AboutPage() {
+const team = [
+  { name: "Lead Educator", role: "Head of Early Years", img: "https://picsum.photos/seed/teacher1/400/400" },
+  { name: "Creative Teacher", role: "Arts & Activity Lead", img: "https://picsum.photos/seed/teacher2/400/400" },
+  { name: "Nursery Teacher", role: "Nursery & Playgroup", img: "https://picsum.photos/seed/teacher3/400/400" },
+  { name: "Care Coordinator", role: "Child Safety & Care", img: "https://picsum.photos/seed/teacher4/400/400" },
+];
+
+function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   return (
-    <>
-      <section className="grid bg-primary text-primary-foreground lg:grid-cols-2">
-        <div className="flex items-center px-6 py-20 sm:px-12 lg:px-[max(3rem,calc((100vw-86rem)/2))]">
-          <div className="max-w-xl">
-            <p className="eyebrow text-gold">Our story</p>
-            <h1 className="display-title mt-4 text-5xl sm:text-6xl">Style feels better when shopping feels personal.</h1>
-            <p className="mt-6 text-sm leading-8 text-primary-foreground/70 sm:text-base">ARSH by Bushraa Sharif brings elegant ethnic wear and one-to-one assistance together, so you can take your time, look closely and choose with confidence.</p>
-          </div>
-        </div>
-        <div className="min-h-[32rem] overflow-hidden lg:min-h-[40rem]">
-          <img src={productPhoto(5)} alt="Ivory floral style from ARSH by Bushraa Sharif" className="size-full object-cover object-top" />
-        </div>
-      </section>
-
-      <section className="page-shell grid gap-12 py-20 sm:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        <div>
-          <p className="eyebrow text-muted-foreground">The ARSH approach</p>
-          <h2 className="display-title mt-4 text-4xl sm:text-5xl">A considered way to discover your next outfit</h2>
-        </div>
-        <div className="space-y-5 text-sm leading-8 text-muted-foreground sm:text-base">
-          <p>Our collection brings together stitched looks for ready-to-wear ease and unstitched selections for the freedom of a custom creation. The focus is simple: elegant colour stories, beautiful detail and a pleasant shopping experience.</p>
-          <p>We present the available product photographs together on every page, because choosing an outfit online should begin with a clear look at what you love. If you would like another angle or a specific detail, you can ask us directly.</p>
-          <p>There is no impersonal checkout to rush you. Build a list of favourites, send one WhatsApp enquiry, and confirm the price, available options and delivery details in a direct conversation.</p>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-secondary/50">
-        <div className="page-shell grid gap-10 py-16 md:grid-cols-3">
-          <Value icon={<Sparkles />} title="Curated with intention" text="A focused selection of prints, embroidery and coordinated looks for everyday elegance and special occasions." />
-          <Value icon={<Eye />} title="Look a little closer" text="Multiple uploaded views help you explore the outfit and its accompanying pieces before making an enquiry." />
-          <Value icon={<HeartHandshake />} title="A direct conversation" text="Friendly product guidance and clear confirmation of current details, without needing to create an account." />
-        </div>
-      </section>
-
-      <section className="page-shell py-20 text-center sm:py-24">
-        <MessageCircle className="mx-auto size-8 text-accent" strokeWidth={1.25} />
-        <h2 className="display-title mx-auto mt-5 max-w-3xl text-4xl sm:text-5xl">Find something you love, then let us help with the details.</h2>
-        <Link to="/shop" className="button-gold mt-8">Explore the collection <ArrowRight className="size-4" /></Link>
-      </section>
-    </>
+    <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6, delay, ease: "easeOut" }}>
+      {children}
+    </motion.div>
   );
 }
 
-function Value({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
+function AboutPage() {
   return (
-    <div className="text-center">
-      <div className="mx-auto grid size-14 place-items-center rounded-full border border-accent text-accent-foreground [&_svg]:size-6">{icon}</div>
-      <h3 className="mt-5 font-serif text-2xl">{title}</h3>
-      <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-muted-foreground">{text}</p>
-    </div>
+    <>
+      <section className="bg-gradient-to-br from-sky-100 via-peach to-lavender py-16 sm:py-24">
+        <div className="page-shell">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <p className="eyebrow text-primary">About us</p>
+            <h1 className="mt-3 font-serif text-4xl text-foreground sm:text-5xl">About Your Little One</h1>
+            <p className="mt-5 max-w-2xl text-base leading-8 text-muted-foreground">
+              Your Little One is a premium, child-friendly preschool created to give children a joyful, safe and stimulating start to their learning journey.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="page-shell py-16 sm:py-20">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <FadeIn>
+            <div className="overflow-hidden rounded-3xl shadow-lift">
+              <img src="https://picsum.photos/seed/about-school/720/520" alt="School" className="h-full w-full object-cover" loading="lazy" />
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.15}>
+            <p className="eyebrow text-primary">Our story</p>
+            <h2 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">About the school</h2>
+            <p className="mt-5 text-base leading-8 text-muted-foreground">
+              We are a warm community of educators and families who believe every child deserves to be seen, heard and celebrated. Our school blends structured learning with free play, creativity and emotional support.
+            </p>
+            <p className="mt-4 text-base leading-8 text-muted-foreground">
+              [Placeholder: add school history, founding year and key milestones once confirmed by the client.]
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="bg-muted/40 py-16 sm:py-20">
+        <div className="page-shell grid gap-6 md:grid-cols-2">
+          <FadeIn>
+            <div className="rounded-3xl bg-card p-8 shadow-soft">
+              <Heart className="size-8 text-primary" />
+              <h2 className="mt-4 font-serif text-2xl text-foreground">Our vision</h2>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                To nurture confident, curious and compassionate young learners who love to explore, create and grow.
+              </p>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div className="rounded-3xl bg-card p-8 shadow-soft">
+              <Sparkles className="size-8 text-primary" />
+              <h2 className="mt-4 font-serif text-2xl text-foreground">Our mission</h2>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                To provide a safe, joyful and high-quality early childhood experience that supports holistic development.
+              </p>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="page-shell py-16 sm:py-20">
+        <FadeIn>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow text-primary">Teaching philosophy</p>
+            <h2 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">How we teach</h2>
+          </div>
+        </FadeIn>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { icon: BookOpen, title: "Play-based learning", text: "Children learn best through hands-on play and exploration." },
+            { icon: Heart, title: "Emotional safety", text: "A warm, secure space where children feel valued." },
+            { icon: Users, title: "Child-centric", text: "Activities adapted to each child's pace and interests." },
+            { icon: Sparkles, title: "Creativity first", text: "Arts, music and stories woven into daily learning." },
+            { icon: Sun, title: "Positive routines", text: "Predictable, gentle routines that build confidence." },
+            { icon: ShieldCheck, title: "Holistic growth", text: "Mind, body, social skills and emotional wellbeing." },
+          ].map((item, i) => (
+            <FadeIn key={item.title} delay={i * 0.08}>
+              <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+                <item.icon className="size-7 text-primary" />
+                <h3 className="mt-3 font-serif text-xl text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-muted/40 py-16 sm:py-20">
+        <div className="page-shell">
+          <FadeIn>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="eyebrow text-primary">Learning methodology</p>
+              <h2 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">Our approach</h2>
+              <p className="mt-5 text-base leading-8 text-muted-foreground">
+                We follow an activity-based, Montessori-inspired approach that encourages independence, sensory exploration and self-paced discovery, combined with guided group learning.
+              </p>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="page-shell py-16 sm:py-20">
+        <FadeIn>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow text-primary">Teachers & staff</p>
+            <h2 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">Meet our caring team</h2>
+            <p className="mt-4 text-sm text-muted-foreground">[Placeholder: replace with real staff names, photos and qualifications.]</p>
+          </div>
+        </FadeIn>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((m, i) => (
+            <FadeIn key={m.name} delay={i * 0.1}>
+              <motion.div whileHover={{ y: -6 }} className="overflow-hidden rounded-3xl bg-card shadow-soft">
+                <img src={m.img} alt={m.name} className="aspect-square w-full object-cover" loading="lazy" />
+                <div className="p-4 text-center">
+                  <h3 className="font-serif text-lg text-foreground">{m.name}</h3>
+                  <p className="text-xs text-muted-foreground">{m.role}</p>
+                </div>
+              </motion.div>
+            </FadeIn>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-muted/40 py-16 sm:py-20">
+        <div className="page-shell grid gap-6 md:grid-cols-2">
+          <FadeIn>
+            <div className="rounded-3xl bg-card p-8 shadow-soft">
+              <ShieldCheck className="size-8 text-primary" />
+              <h2 className="mt-4 font-serif text-2xl text-foreground">Child safety & care</h2>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                Safety is our top priority. We maintain secure premises, child-safe furniture, careful supervision and clear emergency procedures. [Placeholder: add specific safety measures and ratios.]
+              </p>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div className="rounded-3xl bg-card p-8 shadow-soft">
+              <Sun className="size-8 text-primary" />
+              <h2 className="mt-4 font-serif text-2xl text-foreground">School environment</h2>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                Bright, airy classrooms, reading corners, play zones and outdoor areas designed to inspire curiosity and confidence in every child.
+              </p>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+    </>
   );
 }

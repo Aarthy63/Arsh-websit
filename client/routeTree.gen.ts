@@ -18,10 +18,18 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LookbookRouteImport } from './routes/lookbook'
 import { Route as PaymentRouteImport } from './routes/payment'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as ProgramsRouteImport } from './routes/programs'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as PortfolioIndexRouteImport } from './routes/portfolio/index'
+import { Route as PortfolioAboutRouteImport } from './routes/portfolio/about'
+import { Route as PortfolioContactRouteImport } from './routes/portfolio/contact'
+import { Route as PortfolioProjectsRouteImport } from './routes/portfolio/projects'
+import { Route as PortfolioSchoolManagementRouteImport } from './routes/portfolio/school-management'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as AdminProductsIndexRouteImport } from './routes/admin/products/index'
 import { Route as AdminProductsNewRouteImport } from './routes/admin/products/new'
@@ -72,6 +80,21 @@ const PaymentRoute = PaymentRouteImport.update({
   path: '/payment',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramsRoute = ProgramsRouteImport.update({
+  id: '/programs',
+  path: '/programs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -92,6 +115,32 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AdminRoute,
 } as any)
+const PortfolioIndexRoute = PortfolioIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortfolioRoute,
+} as any)
+const PortfolioAboutRoute = PortfolioAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => PortfolioRoute,
+} as any)
+const PortfolioContactRoute = PortfolioContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => PortfolioRoute,
+} as any)
+const PortfolioProjectsRoute = PortfolioProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => PortfolioRoute,
+} as any)
+const PortfolioSchoolManagementRoute =
+  PortfolioSchoolManagementRouteImport.update({
+    id: '/school-management',
+    path: '/school-management',
+    getParentRoute: () => PortfolioRoute,
+  } as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
   id: '/products/$slug',
   path: '/products/$slug',
@@ -123,11 +172,19 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/lookbook': typeof LookbookRoute
   '/payment': typeof PaymentRoute
+  '/portfolio': typeof PortfolioRouteWithChildren
+  '/programs': typeof ProgramsRoute
+  '/services': typeof ServicesRoute
   '/shop': typeof ShopRoute
   '/wishlist': typeof WishlistRoute
   '/admin/login': typeof AdminLoginRoute
+  '/portfolio/about': typeof PortfolioAboutRoute
+  '/portfolio/contact': typeof PortfolioContactRoute
+  '/portfolio/projects': typeof PortfolioProjectsRoute
+  '/portfolio/school-management': typeof PortfolioSchoolManagementRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/portfolio/': typeof PortfolioIndexRoute
   '/admin/products/new': typeof AdminProductsNewRoute
   '/admin/products/': typeof AdminProductsIndexRoute
   '/admin/products/$slug/edit': typeof AdminProductsSlugEditRoute
@@ -141,11 +198,18 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/lookbook': typeof LookbookRoute
   '/payment': typeof PaymentRoute
+  '/programs': typeof ProgramsRoute
+  '/services': typeof ServicesRoute
   '/shop': typeof ShopRoute
   '/wishlist': typeof WishlistRoute
   '/admin/login': typeof AdminLoginRoute
+  '/portfolio/about': typeof PortfolioAboutRoute
+  '/portfolio/contact': typeof PortfolioContactRoute
+  '/portfolio/projects': typeof PortfolioProjectsRoute
+  '/portfolio/school-management': typeof PortfolioSchoolManagementRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/portfolio': typeof PortfolioIndexRoute
   '/admin/products/new': typeof AdminProductsNewRoute
   '/admin/products': typeof AdminProductsIndexRoute
   '/admin/products/$slug/edit': typeof AdminProductsSlugEditRoute
@@ -161,11 +225,19 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/lookbook': typeof LookbookRoute
   '/payment': typeof PaymentRoute
+  '/portfolio': typeof PortfolioRouteWithChildren
+  '/programs': typeof ProgramsRoute
+  '/services': typeof ServicesRoute
   '/shop': typeof ShopRoute
   '/wishlist': typeof WishlistRoute
   '/admin/login': typeof AdminLoginRoute
+  '/portfolio/about': typeof PortfolioAboutRoute
+  '/portfolio/contact': typeof PortfolioContactRoute
+  '/portfolio/projects': typeof PortfolioProjectsRoute
+  '/portfolio/school-management': typeof PortfolioSchoolManagementRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/portfolio/': typeof PortfolioIndexRoute
   '/admin/products/new': typeof AdminProductsNewRoute
   '/admin/products/': typeof AdminProductsIndexRoute
   '/admin/products/$slug/edit': typeof AdminProductsSlugEditRoute
@@ -182,11 +254,19 @@ export interface FileRouteTypes {
     | '/contact'
     | '/lookbook'
     | '/payment'
+    | '/portfolio'
+    | '/programs'
+    | '/services'
     | '/shop'
     | '/wishlist'
     | '/admin/login'
+    | '/portfolio/about'
+    | '/portfolio/contact'
+    | '/portfolio/projects'
+    | '/portfolio/school-management'
     | '/products/$slug'
     | '/admin/'
+    | '/portfolio/'
     | '/admin/products/new'
     | '/admin/products/'
     | '/admin/products/$slug/edit'
@@ -200,11 +280,18 @@ export interface FileRouteTypes {
     | '/contact'
     | '/lookbook'
     | '/payment'
+    | '/programs'
+    | '/services'
     | '/shop'
     | '/wishlist'
     | '/admin/login'
+    | '/portfolio/about'
+    | '/portfolio/contact'
+    | '/portfolio/projects'
+    | '/portfolio/school-management'
     | '/products/$slug'
     | '/admin'
+    | '/portfolio'
     | '/admin/products/new'
     | '/admin/products'
     | '/admin/products/$slug/edit'
@@ -219,11 +306,19 @@ export interface FileRouteTypes {
     | '/contact'
     | '/lookbook'
     | '/payment'
+    | '/portfolio'
+    | '/programs'
+    | '/services'
     | '/shop'
     | '/wishlist'
     | '/admin/login'
+    | '/portfolio/about'
+    | '/portfolio/contact'
+    | '/portfolio/projects'
+    | '/portfolio/school-management'
     | '/products/$slug'
     | '/admin/'
+    | '/portfolio/'
     | '/admin/products/new'
     | '/admin/products/'
     | '/admin/products/$slug/edit'
@@ -239,6 +334,9 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   LookbookRoute: typeof LookbookRoute
   PaymentRoute: typeof PaymentRoute
+  PortfolioRoute: typeof PortfolioRouteWithChildren
+  ProgramsRoute: typeof ProgramsRoute
+  ServicesRoute: typeof ServicesRoute
   ShopRoute: typeof ShopRoute
   WishlistRoute: typeof WishlistRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
@@ -309,6 +407,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaymentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programs': {
+      id: '/programs'
+      path: '/programs'
+      fullPath: '/programs'
+      preLoaderRoute: typeof ProgramsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
@@ -336,6 +455,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/login'
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/portfolio/': {
+      id: '/portfolio/'
+      path: '/'
+      fullPath: '/portfolio/'
+      preLoaderRoute: typeof PortfolioIndexRouteImport
+      parentRoute: typeof PortfolioRoute
+    }
+    '/portfolio/about': {
+      id: '/portfolio/about'
+      path: '/about'
+      fullPath: '/portfolio/about'
+      preLoaderRoute: typeof PortfolioAboutRouteImport
+      parentRoute: typeof PortfolioRoute
+    }
+    '/portfolio/contact': {
+      id: '/portfolio/contact'
+      path: '/contact'
+      fullPath: '/portfolio/contact'
+      preLoaderRoute: typeof PortfolioContactRouteImport
+      parentRoute: typeof PortfolioRoute
+    }
+    '/portfolio/projects': {
+      id: '/portfolio/projects'
+      path: '/projects'
+      fullPath: '/portfolio/projects'
+      preLoaderRoute: typeof PortfolioProjectsRouteImport
+      parentRoute: typeof PortfolioRoute
+    }
+    '/portfolio/school-management': {
+      id: '/portfolio/school-management'
+      path: '/school-management'
+      fullPath: '/portfolio/school-management'
+      preLoaderRoute: typeof PortfolioSchoolManagementRouteImport
+      parentRoute: typeof PortfolioRoute
     }
     '/products/$slug': {
       id: '/products/$slug'
@@ -386,6 +540,26 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface PortfolioRouteChildren {
+  PortfolioAboutRoute: typeof PortfolioAboutRoute
+  PortfolioContactRoute: typeof PortfolioContactRoute
+  PortfolioProjectsRoute: typeof PortfolioProjectsRoute
+  PortfolioSchoolManagementRoute: typeof PortfolioSchoolManagementRoute
+  PortfolioIndexRoute: typeof PortfolioIndexRoute
+}
+
+const PortfolioRouteChildren: PortfolioRouteChildren = {
+  PortfolioAboutRoute: PortfolioAboutRoute,
+  PortfolioContactRoute: PortfolioContactRoute,
+  PortfolioProjectsRoute: PortfolioProjectsRoute,
+  PortfolioSchoolManagementRoute: PortfolioSchoolManagementRoute,
+  PortfolioIndexRoute: PortfolioIndexRoute,
+}
+
+const PortfolioRouteWithChildren = PortfolioRoute._addFileChildren(
+  PortfolioRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -396,6 +570,9 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   LookbookRoute: LookbookRoute,
   PaymentRoute: PaymentRoute,
+  PortfolioRoute: PortfolioRouteWithChildren,
+  ProgramsRoute: ProgramsRoute,
+  ServicesRoute: ServicesRoute,
   ShopRoute: ShopRoute,
   WishlistRoute: WishlistRoute,
   ProductsSlugRoute: ProductsSlugRoute,

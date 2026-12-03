@@ -60,8 +60,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ARSH by Bushraa Sharif | Ethnic Wear" },
-      { name: "description", content: "Explore elegant stitched and unstitched ethnic wear from ARSH by Bushraa Sharif." },
+      { title: "ARSH by Bushraa Sharif | Stitched & Unstitched Ethnic Wear" },
+      { name: "description", content: "Discover elegant stitched and unstitched ethnic wear by ARSH. Browse the collection and enquire on WhatsApp." },
       { name: "author", content: "ARSH by Bushraa Sharif" },
       { property: "og:title", content: "ARSH by Bushraa Sharif" },
       { property: "og:description", content: "Discover elegant ethnic wear and enquire directly on WhatsApp." },
@@ -97,12 +97,13 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const isAdmin = useRouterState({ select: (state) => state.location.pathname.startsWith("/admin") });
+  const isPortfolio = useRouterState({ select: (state) => state.location.pathname.startsWith("/portfolio") });
 
   return (
     <QueryClientProvider client={queryClient}>
       <CatalogueProvider>
         <EnquiryProvider>
-          {isAdmin ? (
+          {isAdmin || isPortfolio ? (
             <Outlet />
           ) : (
             <>

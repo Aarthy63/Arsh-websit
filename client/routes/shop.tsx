@@ -307,7 +307,7 @@ function ShopPage() {
         {visibleProducts.length ? (
           <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
             {pagedProducts.map((product) => (
-              <ProductCard key={product.slug} product={product} cartSearchFrom="/shop" />
+              <ProductCard key={product.slug} product={product} cartSearchFrom="/shop" showcase />
             ))}
           </div>
         ) : null}

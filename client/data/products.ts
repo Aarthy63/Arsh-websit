@@ -8,16 +8,32 @@ const photoModules = import.meta.glob("../assets/products/*.asset.json", {
 /** WhatsApp catalogue import: product-01 … product-20 in `client/assets/products/`. */
 export const CATALOGUE_PHOTO_MAX = 20;
 
-export function productPhoto(number: number) {
-  if (number < 1 || number > CATALOGUE_PHOTO_MAX) {
-    throw new Error(`Product photo ${number} is not in the catalogue (use 1–${CATALOGUE_PHOTO_MAX})`);
-  }
+function productPhotoOriginal(number: number) {
   const pad = String(number).padStart(2, "0");
   const asset =
     photoModules[`../assets/products/product-${pad}.jpeg.asset.json`] ??
     photoModules[`../assets/products/product-${pad}.webp.asset.json`];
   if (asset) return catalogueAssetUrl(asset, "products");
   return `/images/products/product-${pad}.jpeg`;
+}
+
+/** Prefer dress-only cutout (see `npm run cutout:products`); falls back in `CatalogueProductImage`. */
+export function productPhoto(number: number) {
+  if (number < 1 || number > CATALOGUE_PHOTO_MAX) {
+    throw new Error(`Product photo ${number} is not in the catalogue (use 1–${CATALOGUE_PHOTO_MAX})`);
+  }
+  const pad = String(number).padStart(2, "0");
+  return `/images/products/product-${pad}-cutout.webp`;
+}
+
+/** Ordered URLs: cutout first, then catalogue upload / JPEG. */
+export function productPhotoSources(number: number) {
+  if (number < 1 || number > CATALOGUE_PHOTO_MAX) {
+    throw new Error(`Product photo ${number} is not in the catalogue (use 1–${CATALOGUE_PHOTO_MAX})`);
+  }
+  const cutout = productPhoto(number);
+  const original = productPhotoOriginal(number);
+  return original === cutout ? [original] : [cutout, original];
 }
 
 /** Which product each gallery photo belongs to (stops mixed colours on one page). */

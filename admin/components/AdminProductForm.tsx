@@ -2,7 +2,8 @@ import type { Product, ProductCategory, ProductOccasion } from "@/data/products"
 import { CATALOGUE_PHOTO_MAX, collections, getCollectionId } from "@/data/products";
 import { Button } from "@/components/ui/button";
 import { ProductImageUpload } from "./ProductImageUpload";
-import { useState } from "react";
+import { ProductPhotoFrameEditor } from "./ProductPhotoFrameEditor";
+import { useMemo, useState } from "react";
 
 const fieldClass = "mt-1.5 min-h-11 w-full border border-zinc-700 bg-zinc-900 px-3 text-sm text-zinc-100 outline-none focus:border-gold";
 
@@ -65,6 +66,14 @@ export function AdminProductForm({
   submitLabel: string;
 }) {
   const [showImageUpload, setShowImageUpload] = useState(false);
+  const photoNumbers = useMemo(
+    () =>
+      draft.photos
+        .split(/[,\s]+/)
+        .map((value) => Number(value.trim()))
+        .filter((value) => Number.isFinite(value) && value >= 1 && value <= CATALOGUE_PHOTO_MAX),
+    [draft.photos],
+  );
   const previewFolder = collections.find((c) => c.id === getCollectionId({
     slug: "preview",
     name: draft.name,
@@ -165,6 +174,7 @@ export function AdminProductForm({
           <textarea value={draft.description} onChange={(e) => onChange({ description: e.target.value })} rows={4} className={`${fieldClass} py-3`} />
         </label>
       </div>
+      <ProductPhotoFrameEditor photoNumbers={photoNumbers} />
       <Button type="submit" className="button-gold min-h-11 w-full sm:w-auto">
         {submitLabel}
       </Button>
